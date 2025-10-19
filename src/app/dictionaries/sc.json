@@ -1,3 +1,22 @@
 {
-    "hello": "你好"
+    "hello": "你好",
+    "errors": {
+        "required": "这个字段是必填的",
+        "email": "这个字段必须是一个有效的邮箱地址",
+        "phone": "这个字段必须是一个有效的手机号码"
+    },
+    "fields": {
+        "firstName": "名字",
+        "lastName": "姓氏",
+        "email": "邮箱",
+        "phone": "手机",
+        "address": "地址",
+        "city": "城市",
+        "state": "省",
+        "zip": "邮编",
+        "country": "国家",
+        "loanAmount": "贷款金额",
+        "loanTerm": "贷款期限",
+        "loanRate": "贷款利率"
+    }
 }
