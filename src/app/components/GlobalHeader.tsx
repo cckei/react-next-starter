@@ -14,13 +14,13 @@ const GlobalHeader: React.FC<GlobalHeaderProps> = ({
   showNavigation = false 
 }) => {
   return (
-    <header className={` sticky top-0 z-50 bg-white shadow-sm border-b border-gray-200 ${className}`}>
+    <header className={` sticky top-0 z-50 ${className}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center group">
             <Image
-              src="/images/logo38.svg"
+              src="/images/logo-white.svg"
               alt="Company Logo"
               width={120}
               height={40}
