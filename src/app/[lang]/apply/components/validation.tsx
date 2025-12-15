@@ -1,30 +1,39 @@
 // filled all required fields
 const validator = {
     required: (field: any, value: string) => {
-        if(field.required && value === '' || value === null || value === undefined || value.trim() === '') {
+
+        console.log(field.name, field, value);
+
+        if (!field.required) return true; // Skip validation if field is not required
+        if (value === '' || value === null || value === undefined || value.trim() === '') {
             return false;
         }
         return true;
     },
     number: (field: any, value: string) => {
         if(field.type !== 'number') return true;
-        if(field.required && value === '' || value === null || value === undefined || value.trim() === '') {
+        if (!field.required && (value === '' || value === null || value === undefined)) return true; // Skip if not required and empty
+        if(field.required && (value === '' || value === null || value === undefined || value.trim() === '')) {
             return false;
         }
-        if(field.min && value < field.min) {
+        if(value && field.min && parseFloat(value) < field.min) {
             return false;
         }
-        if(field.max && value > field.max) {
+        if(value && field.max && parseFloat(value) > field.max) {
             return false;
         }
         return true;
     },
     email: (field: any, value: string) => {
         if(field.name !== 'email') return true;
+        if (!field.required && (value === '' || value === null || value === undefined)) return true; // Skip if not required and empty
+        if (!value || value.trim() === '') return false; // Required email must have value
         return value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
     },
     phone: (field: any, value: string) => {
         if(field.name !== 'phone') return true;
+        if (!field.required && (value === '' || value === null || value === undefined)) return true; // Skip if not required and empty
+        if (!value || value.trim() === '') return false; // Required phone must have value
         return value.match(/^[0-9]{8}$/)
     },
 }
